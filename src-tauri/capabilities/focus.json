@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "focus",
+  "description": "专注页独立窗口（2026-10-14）：只读写 localStorage，按钮走前端；关闭=隐藏（lib.rs on_window_event）",
+  "windows": ["focus"],
+  "permissions": [
+    "core:default",
+    "core:event:default"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "timer",
+  "description": "番茄钟小窗（2026-10-13）：自己拖动；摆位置、显隐、提示音走 Rust 命令 timer_place / chime",
+  "windows": ["timer"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:event:default"
+  ]
+}

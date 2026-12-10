@@ -1,0 +1,23 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "push",
+  "description": "Anchor push 小窗权限：换卡/评分要在这个窗口自己直接读写SQLite(reviewCard/pickNextPushCard)，default.json 没给sql权限会被ACL拦截(2026-07 实测 plugin:sql|load not allowed by ACL，见diag.log)",
+  "windows": ["push"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:window:allow-close",
+    "core:window:allow-center",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-position",
+    "core:window:allow-outer-position",
+    "core:window:allow-current-monitor",
+    "core:window:allow-unminimize",
+    "core:event:default",
+    "notification:default",
+    "sql:default",
+    "sql:allow-execute"
+  ]
+}

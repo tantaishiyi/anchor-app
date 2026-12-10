@@ -1,0 +1,40 @@
+[package]
+name = "anchor"
+version = "0.1.0"
+description = "Anchor — a personal desktop app (Tauri 2 + React)"
+authors = ["anchor"]
+edition = "2021"
+
+[lib]
+name = "anchor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+tauri-plugin-notification = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+tokio = { version = "1", features = ["time"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+# 启动自愈用：开机 quick_check 库 + 检查备份是否健康。复用 sqlx 的 libsqlite3-sys 0.30，编译一次不冲突。
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# 被动活动追踪（v1.5）：前台窗口 + 键鼠空闲，仅 Windows。
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_System_Threading",
+  "Win32_System_SystemInformation",
+] }
+# 常驻推送：scenario=reminder 的 toast 不自动消失、停到用户手动关（插件做不到，直连 WinRT）
+tauri-winrt-notification = "0.7"

@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "guide",
+  "description": "排序口诀独立窗口（2026-12-02）：只显示静态的口诀，不读写数据；关闭＝隐藏（lib.rs on_window_event）",
+  "windows": ["guide"],
+  "permissions": [
+    "core:default"
+  ]
+}

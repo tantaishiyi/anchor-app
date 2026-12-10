@@ -1,0 +1,218 @@
+/* 这里曾经 @import Google Fonts（Noto Sans SC + Nunito）。**别加回来。**
+   锚是断网可用的本地桌面 app，而用户所在的网络环境下 fonts.googleapis.com 基本必挂：
+   @import 会阻塞渲染，每次冷启动都要干等这个请求超时才出画面——为了一个大概率拉不到的字体。
+   下面所有字体栈都已排到 Windows 自带字体（Microsoft YaHei / Segoe UI / KaiTi），本地链是完整的。 */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 基底配色必须和实际主题同色系。
+   App.tsx 的四个窗口分支（checkin/push/exambar/主窗）**全部**会给 <html> 加 theme-anchor 或 theme-paper，
+   没有任何窗口走裸 body——所以这里原来的深蓝底（#0f172a）永远看不到"生效"的样子，
+   只会在 React 挂载、类名加上之前闪一下深蓝，就是冷启动那下蓝屏闪烁。
+   基底跟着取 theme-anchor 那一档，闪烁就没了。（2026-10-08 起 theme-anchor 底色改为冷灰绿 #eef1ef；theme-paper 侧栏窗口仍是奶油色） */
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #eef1ef;
+  color: #283129;
+  font-family: 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* 输入框允许选择文本 */
+input,
+textarea {
+  user-select: text;
+}
+
+/* 细滚动条。宽度这条仍在用（theme-paper 只覆盖了 thumb 颜色、没覆盖宽度）；
+   thumb 颜色原为深灰蓝 #334155，两套主题都覆盖掉了，同上属于永远看不到的死配色，一并换成浅色。 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8cfba;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 纸感主题：仅侧栏窗口启用（App.tsx 给 <html> 加 .theme-paper）。
+   暖奶油底、楷体标题、浅色滚动条——把冷色仪表盘变成一本漂亮的记事本。 */
+html.theme-paper {
+  color-scheme: light;
+}
+html.theme-paper body {
+  background: #f4eee1;
+  color: #4b4138;
+}
+html.theme-paper ::-webkit-scrollbar-thumb {
+  background: #d8cbb0;
+}
+
+/* 楷体：标题/小标签用，手写记事本的味道（Windows 中文版自带 楷体/KaiTi） */
+.font-kai {
+  font-family: 'KaiTi', '楷体', 'STKaiti', 'Kaiti SC', serif;
+}
+
+/* 推送小窗：窗口透明，html/body/#root 也透明，只露出 PushPopup 的圆角卡（四角不再露底色）。
+   与 theme-anchor 同时加，靠多一个类的高优先级盖掉奶油底。 */
+html.window-clear,
+html.window-clear body,
+html.window-clear #root {
+  background: transparent !important;
+}
+
+/* ░░░ 锚 v2 前端：主窗专属主题（浅奶油 + 草绿 + 节点网络）░░░
+   仅在主窗（App.tsx 给 <html> 加 .theme-anchor）生效，不动侧栏/小猫/check-in。
+   设计 token 见交接包 README 第 6 节，像素级照搬。 */
+html.theme-anchor { color-scheme: light; }
+html.theme-anchor,
+html.theme-anchor body,
+html.theme-anchor #root {
+  height: 100%;
+  background: #eef1ef;   /* 10-08 二版：跟设计 token --bg 一致（原来的奶油底在页面下方露出来） */
+  color: #1c2420;
+}
+html.theme-anchor body {
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+html.theme-anchor input, html.theme-anchor textarea { user-select: text; }
+html.theme-anchor ::-webkit-scrollbar { width: 8px; height: 8px; }
+html.theme-anchor ::-webkit-scrollbar-thumb { background: #d8cfba; border-radius: 6px; }
+html.theme-anchor ::-webkit-scrollbar-track { background: transparent; }
+html.theme-anchor button { transition: transform .12s ease, box-shadow .2s ease, background .2s ease, filter .2s ease, color .15s ease; }
+html.theme-anchor button:active { transform: scale(0.97); }
+/* 数字/计时专用字族（Nunito），元素加 class="font-num" 用 */
+.font-num { font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+
+/* —— 节点网络 / 质子动效（交接包第 5 节）—— */
+@keyframes a-spin    { to { transform: rotate(360deg) } }
+@keyframes a-spinrev { to { transform: rotate(-360deg) } }
+@keyframes a-nucleus { 0%,100% { transform: scale(1) } 50% { transform: scale(1.13) } }
+@keyframes a-halo    { 0%,100% { opacity:.22; transform: scale(1) } 50% { opacity:.42; transform: scale(1.2) } }
+@keyframes a-ripple  { from { opacity:.55; transform: translate(-50%,-50%) scale(.3) } to { opacity:0; transform: translate(-50%,-50%) scale(2.7) } }
+@keyframes a-ping    { 0% { box-shadow:0 0 0 0 rgba(78,168,63,.5) } 70%,100% { box-shadow:0 0 0 11px rgba(78,168,63,0) } }
+@keyframes a-floaty  { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes a-cloud   { 0%,100% { transform: translateX(0) } 50% { transform: translateX(16px) } }
+@keyframes a-dot     { 0%,80%,100% { opacity:.3; transform: translateY(0) } 40% { opacity:1; transform: translateY(-3px) } }
+@keyframes a-msgin   { from { opacity:0; transform: translateY(8px) } to { opacity:1; transform: translateY(0) } }
+@keyframes a-bloom   { 0% { opacity:.55; transform: translate(-50%,-50%) scale(.3) } 100% { opacity:0; transform: translate(-50%,-50%) scale(2.6) } }
+@keyframes a-pop     { 0% { transform: scale(.5) } 60% { transform: scale(1.18) } 100% { transform: scale(1) } }
+@keyframes a-focusin { 0% { opacity:0; transform: scale(.965) } 100% { opacity:1; transform: scale(1) } }
+@keyframes a-star    { 0% { opacity:0; transform: translateY(0) scale(.6) } 25% { opacity:1 } 100% { opacity:0; transform: translateY(-26px) scale(1.1) } }
+@keyframes a-nowin   { 0% { opacity:0; transform: translateY(10px) scale(.99) } 100% { opacity:1; transform: translateY(0) scale(1) } }
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anchor *, html.theme-anchor *::before, html.theme-anchor *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* 主窗响应式骨架：宽屏增加信息层次，阅读行长仍保持克制。 */
+.anchor-now-page { padding: 24px 24px 40px; overflow: auto; }
+.anchor-now-frame { width: 100%; max-width: 680px; margin: auto 0; }
+.anchor-now-kicker { margin-bottom: 18px; }
+.anchor-now-capture, .anchor-now-reset { width: 100%; }
+.anchor-now-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'review' 'context' 'action';
+}
+.anchor-now-review { grid-area: review; min-width: 0; }
+.anchor-now-context { grid-area: context; min-width: 0; }
+.anchor-now-action { grid-area: action; min-width: 0; }
+.anchor-now-attention { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.anchor-now-lane-title { display: none; }
+
+/* 记录、学习、身体等工作页共用同一桌面内容宽度。 */
+.anchor-wide-page { --anchor-page-gutter: max(24px, calc((100vw - 1324px) / 2)); }
+.anchor-settings-frame { width: 100%; max-width: 680px; }
+.anchor-node-rail { width: 84px; }
+.anchor-hub-header { flex-wrap: wrap; }
+.anchor-learning-page { overflow: hidden; }
+.anchor-learning-tracks { width: 218px; }
+
+/* “更新”是版本日志工作台：三栏各自承载变化、计划和证据。 */
+.anchor-update-page { flex: 1; min-height: 0; overflow: auto; padding: 20px var(--anchor-page-gutter) 28px; }
+.anchor-update-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.anchor-update-column { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.anchor-update-mini-list { max-height: 180px; overflow: auto; margin-top: 4px; }
+.anchor-update-review-copy { max-height: 190px; overflow: auto; padding-right: 4px; }
+.anchor-update-memory-list { max-height: 150px; overflow: auto; margin-top: 4px; }
+.anchor-update-clamped-copy { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.anchor-update-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.anchor-update-rhythm, .anchor-update-goals { background: #fdfbf6; border: 1px solid #e9e2d3; border-radius: 18px; padding: 12px 14px; }
+.anchor-update-goal-list { max-height: 190px; overflow: auto; }
+
+@media (min-width: 1280px) {
+  .anchor-now-page { padding: 10px 34px 24px; overflow: auto; }
+  .anchor-now-frame { max-width: 1320px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+  .anchor-now-kicker { flex: none; margin-bottom: 8px; }
+  .anchor-now-capture, .anchor-now-reset { max-width: 860px; margin-inline: auto; }
+  .anchor-now-capture { flex: none; --anchor-capture-gap: 10px; }
+  .anchor-now-grid {
+    flex: none;
+    overflow: visible;
+    grid-template-columns: minmax(0, 1.7fr) minmax(360px, .9fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'review context' 'action context';
+    column-gap: 24px;
+    align-items: start;
+  }
+  .anchor-now-review { --anchor-rollover-cols: repeat(5, minmax(0, 1fr)); }
+  .anchor-now-context, .anchor-now-action { min-height: 0; overflow: visible; padding-right: 4px; }
+  .anchor-now-context { box-sizing: border-box; border-left: 1px solid #d9dfcf; padding-left: 24px; }
+  .anchor-now-attention { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .anchor-focal-card {
+    --anchor-focal-pad: 20px 28px 38px;
+    --anchor-focal-tag-gap: 10px;
+    --anchor-focal-title: 24px;
+    --anchor-focal-reason-gap: 7px;
+    --anchor-focal-button-gap: 14px;
+    --anchor-focal-button-pad: 12px 0;
+  }
+  .anchor-now-lane-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 1px 0 12px;
+    color: #858879;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .anchor-now-lane-title span { width: 18px; height: 1px; background: #9fbd91; }
+  .anchor-settings-frame { max-width: 760px; }
+  .anchor-update-page { overflow: auto; padding-top: 12px; padding-bottom: 22px; }
+  .anchor-update-grid { min-height: 100%; grid-template-columns: minmax(0, 1.18fr) minmax(300px, .92fr) minmax(330px, .9fr); gap: 14px; overflow: visible; }
+  .anchor-update-column { min-height: 0; overflow: visible; padding-right: 3px; }
+  .anchor-update-column::-webkit-scrollbar, .anchor-update-mini-list::-webkit-scrollbar, .anchor-update-review-copy::-webkit-scrollbar, .anchor-update-memory-list::-webkit-scrollbar, .anchor-update-goal-list::-webkit-scrollbar { width: 4px; }
+  .anchor-update-changelog > div:first-child { padding-top: 12px; padding-bottom: 9px; }
+  .anchor-update-changelog > div:last-child { padding-top: 2px; padding-bottom: 5px; }
+  .anchor-update-changelog > div:last-child > div { padding-top: 7px; padding-bottom: 7px; }
+}
+
+@media (max-width: 900px) {
+  .anchor-node-rail { width: 72px; }
+  .anchor-learning-page { flex-direction: column; overflow: auto; }
+  .anchor-learning-tracks { width: auto; max-height: 190px; overflow: auto; }
+}
+
+@media (max-width: 720px) {
+  .anchor-now-page { padding: 18px 16px 32px; }
+  .anchor-wide-page { --anchor-page-gutter: 16px; }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Anchor",
+  "version": "0.1.0",
+  "identifier": "com.example.anchor",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "锚 Anchor",
+        "width": 980,
+        "height": 720,
+        "minWidth": 760,
+        "minHeight": 560,
+        "zoomHotkeysEnabled": true,
+        "resizable": true,
+        "center": true,
+        "visible": true
+      },
+      {
+        "label": "checkin",
+        "title": "快速记录",
+        "width": 440,
+        "height": 400,
+        "resizable": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "center": true,
+        "visible": false
+      },
+      {
+        "label": "push",
+        "title": "锚 · 推送",
+        "width": 400,
+        "height": 380,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false
+            },
+      {
+        "label": "timer",
+        "title": "锚 · 番茄钟",
+        "width": 236,
+        "height": 84,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": false
+      },
+      {
+        "label": "focus",
+        "title": "锚 · 专注",
+        "width": 460,
+        "height": 560,
+        "minWidth": 320,
+        "minHeight": 400,
+        "resizable": true,
+        "visible": false
+      },
+      {
+        "label": "guide",
+        "title": "锚 · 排序口诀",
+        "width": 560,
+        "height": 780,
+        "minWidth": 360,
+        "minHeight": 400,
+        "resizable": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: asset: http://asset.localhost; connect-src 'self'; media-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-src 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}

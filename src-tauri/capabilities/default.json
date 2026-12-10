@@ -1,0 +1,23 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Anchor low-risk window permissions. checkin 面板直接调 db.ts(Database.load)存打卡/记录/承诺/deadline——之前没给 sql 权限会被 ACL 拦(同 push.json 踩过的坑，见 plugin:sql|load not allowed by ACL)，2026-07 补齐。2026-08-23：摘掉 exambar——那个窗口连同整条真题横条链路已删（见 commands.rs 墓碑注释），授权一个不存在的 label 只会让人以为它还在。",
+  "windows": ["checkin"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:window:allow-close",
+    "core:window:allow-center",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-position",
+    "core:window:allow-outer-position",
+    "core:window:allow-current-monitor",
+    "core:window:allow-unminimize",
+    "core:event:default",
+    "notification:default",
+    "sql:default",
+    "sql:allow-execute"
+  ]
+}
